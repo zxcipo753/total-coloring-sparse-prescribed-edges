@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.75in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \vspace*{.5em}
+  \begin{center}
+  {\LARGE\@title\par}\vspace{.8em}
+  {\large\@author\par}\vspace{.45em}
+  {\normalsize\@date\par}
+  \end{center}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!42!black,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Total coloring with prescribed edge colors on sparse graphs},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Graph coloring}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlist[enumerate]{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title{Total coloring with prescribed edge colors\\on sparse graphs}
+\author{Qian Peng\thanks{Corresponding author.
+\href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ have sufficiently large maximum degree $d$ and any prescribed proper edge coloring with $d+1$ available colors. If $G$ excludes a fixed clique, or if every neighborhood spans at most $\eta_*d^2$ edges for an absolute $\eta_*>0$, its vertices can be properly colored from the same palette so that at most two neighbors of each vertex take the color of their edge to it. Recoloring the conflicting edges gives a total coloring with $d+4$ colors, or $d+3$ if the prescribed coloring omits a color. The proof combines a partial coloring determined by private randomness in balls of fixed radius with a counting argument that charges a second arrival only at an unsaturated destination.
+\end{abstract}
+
+\section{Prescribed colors and incoming conflicts}
+
+A total coloring distinguishes adjacent vertices, adjacent edges and incident vertex--edge pairs. The conjecture of Behzad and Vizing asks whether its minimum palette size $\chi''(G)$ is at most $d+2$ for every simple graph of maximum degree $d$ \cite{behzad,vizing68}. By Vizing's theorem the edges alone take at most $d+1$ colors \cite{vizing64}. How much of a particular edge coloring can be kept when the vertices are colored as well?
+
+Throughout, graphs are finite and simple. Write $Q$ for a palette of $q=d+1$ names and call a prescribed proper map $\phi:E(G)\to Q$ the \emph{seed}. Given a proper $f:V(G)\to Q$, say that $u$ \emph{sends} to $w$ if $uw\in E(G)$ and $f(u)=\phi(uw)$. The tail $u$ sends at most once. The head $w$ has \emph{incoming load}
+\[
+ I_f(w)=\bigl|\{u\in N(w): f(u)=\phi(uw)\}\bigr|.
+\]
+An edge is \emph{compatible} with $f$ if its seed color differs from both endpoint colors. A graph is Class~1 if its chromatic index is $d$, and Class~2 if its chromatic index is $d+1$.
+
+\begin{theorem}[Triangle-free graphs]\label{thm:triangle}
+There is an absolute $d_0$ such that every triangle-free graph $G$ of maximum degree $d\ge d_0$ satisfies the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every proper edge coloring $\phi:E(G)\to Q$ with $|Q|=d+1$, there is a proper $f:V(G)\to Q$ with $I_f(w)\le2$ at every vertex. There is a total coloring with at most $d+4$ colors that agrees with $f$ on the vertices and retains $\phi(uv)$ on every edge $uv$ with $\phi(uv)\notin\{f(u),f(v)\}$.
+\item If the prescribed $\phi$ globally omits a name of $Q$, the same retention holds with at most $d+3$ colors. Consequently $\chi''(G)\le d+3$ for every Class~1 graph in this family.
+\end{enumerate}
+\end{theorem}
+
+\newpage
+\begin{theorem}[Excluded cliques and sparse neighborhoods]\label{thm:sparse}
+For each fixed integer $h\ge3$, the following conclusions hold for every $K_h$-free graph $G$ of maximum degree $d\ge d_0(h)$. Separately, there are absolute constants $\eta_*>0$ and $d_0$ for which the conclusions hold for every graph of maximum degree $d\ge d_0$ satisfying $\max_v e(G[N(v)])\le\eta_*d^2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every prescribed proper $\phi:E(G)\to Q$, $|Q|=d+1$, there is a proper $f:V(G)\to Q$ with $I_f(w)\le2$ everywhere. There is a total coloring with at most $d+4$ colors that extends $f$ and retains every seed edge $uv$ with $\phi(uv)\notin\{f(u),f(v)\}$.
+\item If the prescribed $\phi$ globally omits a name of $Q$, the same retention holds with at most $d+3$ colors. In particular every Class~1 graph covered by either hypothesis satisfies $\chi''(G)\le d+3$.
+\end{enumerate}
+\end{theorem}
+
+Both theorems allow arbitrary order $n$, minimum degree $\delta(G)\ge0$, disconnected graphs and arbitrary four-cycle density. The neighborhood hypothesis covers $e(G[N(v)])\le d^2/F(d)$ for every specified $F(d)\to\infty$, once $1/F(d)\le\eta_*$. The seed quantifier matters in (ii). For example, recoloring one edge of a one-factorization of $K_{d,d}$ with a new name gives a seed using all $d+1$ names when $d\ge2$. The Class~1 corollary uses a seed one may choose.
+
+\paragraph{Relation to earlier work.}
+Molloy and Reed \cite{mr} already start from a prescribed $(d+1)$-edge coloring and control their \emph{reject degree}, the incoming load above, to give a constant additive total-color bound for general graphs. Hind, Molloy and Reed \cite{hmr} give a polylogarithmic additive bound. In our earlier large-degree construction \cite{eight}, the incoming cap is six in general and three if each neighborhood spans at most $\tfrac14\binom d2$ edges. Here we obtain cap two, including on fixed-clique-free graphs whose neighborhoods can exceed that density. One-color transport gives $\chi''(G)\le\chi'(G)+5$ for loopless multigraphs \cite{transport}. For a fixed excluded clique and $d\ge\varepsilon n$ there is the stronger ordinary conclusion $\chi''(G)\le d+2$ \cite{linear}. The present result keeps prescribed edge colors at arbitrary order.
+
+Henderson, Hilton and Jothi \cite{hhj} claim the ordinary $d+4$ bound for all simple graphs in an unrefereed preprint, as a consequence of a list-edge-coloring bound. Their statement does not address incoming cap two for a prescribed seed. Basavaraju, Chandran, Francis and Naskar \cite{bcfn} prove $d+3$ for five-colorable graphs. We return to their two-matching argument for four-colorable graphs in Section~\ref{sec:class}.
+
+\paragraph{Where the reserve estimate loses a color.}
+Imagine that every head initially receives a Poisson number of proposals of mean one and accepts at most two. The mean number of rejected proposals per head is $D=3/e-1$, and the probability of a saturated head is $S=1-2/e$. In a single reserve step with a uniform bound $T/M$ on the chance of any specified color from a reserve of size $M$, a direct union bound charges $D$ for properness, $S$ for a saturated destination and $TD$ for a previously used destination. The induction also requires success probability $1/T$. Even granting the entire palette to the reserve, the best such estimate costs
+\[
+ D+S+\min_{T>0}(TD+1/T)=1/e+2\sqrt{3/e-1}
+   =1.0117\ldots>1 .
+\]
+The last collision can occur only on a trial whose destination is unsaturated. If a fraction $s_v$ of the names at $v$ aim at saturated heads, summing over the remaining names multiplies that charge by $1-s_v$. We obtain a cost of $0.9342\ldots<1$ with a reserve of only $95\%$ of the palette. To use the saving at every vertex, we need both collision and saturation counts on the neighbors reached by \emph{reserve-colored} edges. A sampler using independent private randomness in balls of fixed radius supplies these estimates simultaneously, even when large numbers of vertices have the same neighborhood.
+
+\paragraph{Regularization and edge repair.}
+Take two identically labeled copies of $G$. Join each vertex of degree less than $d$ to its twin by an edge with a name missing at both. These edges form a matching, so no triangle crosses between copies. Every clique of size at least three is contained in a copy, and each neighborhood edge count, which counts triangles through its center, is preserved. A deficient vertex gains one edge. At most $d$ doublings give a $d$-regular supergraph with the original seed on the original copy. Restriction preserves properness of vertex colors and can only lower incoming loads.
+
+Suppose cap two has been achieved. Restrict to the original graph and erase precisely the conflicting seed edges, orienting each from its unique sending endpoint. Outdegree is at most one, so every erased component is a tree or is unicyclic. Its maximum degree is at most three. With three fresh names, first edge-color the cycle, if present, alternating two colors and using the third to close an odd cycle. Extend along the attached trees. With no cycle, start at any root. Each nonroot has at most two child edges and two colors available after the parent edge.
+
+If the original seed omits a name $0$, every vertex labeled $0$ has outdegree zero after restriction. A unicyclic component has no sink, and a tree has exactly one, by summing outdegrees. Root any tree containing a $0$-vertex at that vertex. Its degree is at most two, so two fresh names suffice there. Everywhere else in the component one can use these two names and $0$, as one can throughout a component without a $0$-vertex. All compatible edges keep their seed colors in both repairs. It remains to produce $f$ on the regular graph.
+
+\section{A layout for the seed colors}\label{sec:layout}
+
+Fix $C\subset Q$ of size $n_1=\lfloor q/20\rfloor$. Set $R=Q\setminus C$, $M=|R|$ and $N_R(v)=\{w:\phi(vw)\in R\}$. Regularity leaves precisely one seed name missing at each vertex. Thus
+\[
+ |N(v)|=q-1,\qquad |N_R(v)|\in\{M-1,M\},\qquad M\ge19q/20 .
+\]
+Split $C$ into $L=\lceil n_1^{19/20}\rceil$ bins $P_\ell$ of sizes $m_\ell\in\{m,m+1\}$, where $m=\lfloor n_1/L\rfloor=\Theta(q^{1/20})$. Assign each vertex $z$ independently to a bin $\ell(z)$ with probabilities $p_\ell=m_\ell/n_1$. Write $V_\ell$ for its vertex set. An incidence $z\to w$ is \emph{aligned} if $\phi(zw)\in P_{\ell(z)}$. A head is \emph{accessible from $\ell$} if it receives an aligned incidence from $V_\ell$. For large $q$ we have $m_\ell\le2m$ and $p_\ell\le42m/q$.
+
+\begin{lemma}\label{lem:layout}
+There is an assignment with all four properties below. The tests at a center $v$ use both $W=N(v)$ and $W=N_R(v)$.
+\begin{enumerate}
+\item Every vertex has at most $21m_\ell$ neighbors in $V_\ell$.
+\item Every head has at most $m+1+m^{3/4}$ aligned incidences. Fewer than $\sqrt m$ of these belong to bins with multiple aligned incidences at that head.
+\item At most $200m^2$ heads in $W$ are accessible from any given bin $\ell$.
+\item For each $\ell$, the number of \emph{affected tails in $W$} is at most $22000m^3$. These are the vertices in $W\cap V_\ell$ and the other vertices of $W$ with an aligned incidence to a head accessible from $\ell$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first property, the mean is $(q-1)m_\ell/n_1\le20.5m_\ell$ eventually. Bernstein's bound at excess $x=m_\ell/2$ has exponent $x^2/(2\mu+2x/3)\ge m_\ell/170$.
+
+At a head the alignment indicators use distinct tails, and their means sum to at most $\sum_\ell m_\ell^2/n_1\le m+1$. At excess $m^{3/4}$ the same bound gives exponent at least $\sqrt m/5$ for large $m$. If $k\ge2$ incidences lie in one bin, they give $\lfloor k/2\rfloor\ge k/3$ disjoint pairs. There are at most $2qm$ candidate pairs since seed names at the head are distinct and the partner name must be in the same bin. With $j=\lfloor\sqrt m/3\rfloor$, the probability of $j$ disjoint aligned pairs is at most
+\[
+ \bigl[2qm(42m/q)^2\bigr]^j=(3528m^3/q)^j.
+\]
+This decays faster than every fixed inverse power of $q$.
+
+For property~3 let $k_z$ count edges from $z$ into $W$ bearing colors of $P_\ell$. Properness gives $k_z\le2m$ and $\sum_z k_z\le2qm$. The count is bounded by $\sum_z k_z\ind_{\ell(z)=\ell}$, of mean at most $84m^2$. Dividing by $2m$ gives independent summands in $[0,1]$, mean at most $42m$ and threshold $100m$. The multiplicative Chernoff bound gives a tail at most $e^{-m/170}$.
+
+For property~4 put $a_w=|N(w)\cap W|$. Then $a_w\le q$ and $\sum_w a_w\le q^2$. Expose the flags for membership in $V_\ell$. The sum of $a_w$ over accessible heads is at most
+\[
+ Y=\sum_z\ind_{\ell(z)=\ell}\sum_{w:\,\phi(zw)\in P_\ell}a_w .
+\]
+The coefficients are at most $2qm$ and sum to at most $2q^2m$. Hence $\EE Y\le84qm^2$, and the same normalized tail bound gives $Y\le200qm^2$ except with probability $e^{-m/170}$. Conditional on the flags, the other tails choose bins independently. Each eligible edge at such a tail has conditional alignment probability at most $(m+1)/(n_1-m_\ell)\le50m/q$. A union bound at each tail gives conditional mean at most $(50m/q)Y\le10000m^3$ for the number of other affected tails. Their indicators are conditionally independent even when tails can reach the same head. A Chernoff bound at $21000m^3$, together with property~1 for the tails in $V_\ell$, gives property~4.
+
+Group failures at each center. There are $O(q)$ tests there, all with support in the ball $B_G(v,3)$ of graph radius three. In the fourth test a path runs from the center to a tested tail, then to a candidate head, then to a possible sender from $V_\ell$. The failure probability at a center is at most $q^{-10}$ eventually, by the preceding tails. Since $|B_G(v,j)|\le(1+d)^j$, the dependency degree is at most $q^6$. The symmetric Lovász local lemma applies as $e q^{-10}(q^6+1)<1$ for large $q$. We fix such a layout and use fresh randomness below.
+\end{proof}
+
+\section{A local partial coloring for triangle-free bins}\label{sec:triangle}
+
+The probabilistic step after the layout uses only the following properties of a partial coloring. In each bin the coloring is proper, its law is invariant under permutations of its $m_\ell$ names, and each vertex is blank with probability at most $10^{-4}$. Each output is a function of independent private random inputs at vertices within a fixed radius $R_0$, with no shared random input. Here and below radius refers to graph distance, and all degree bounds are supplied in advance. We give two ways to obtain these properties. The triangle-free construction has an explicit radius. Section~\ref{sec:independent} gives a second proof in that case and covers the other graph families.
+
+\begin{lemma}\label{lem:nibble}
+In a triangle-free bin with $m_\ell$ names and maximum degree at most $b=21m_\ell$, the above properties hold for all sufficiently large $b$. One may take $R_0=4\cdot1436+4$.
+\end{lemma}
+
+\begin{proof}
+We use a fixed prefix of the triangle-free coloring procedure of Pettie and Su \cite[Analysis A, Algorithms 1 and 2]{ps}. The purpose of truncation is to keep the radius independent of $b$. We give the one-round estimates, since the placement of the degree filter determines which random inputs enter a vertex's output.
+
+\smallskip\noindent\emph{Parameters and choices.}
+Let $\delta=(\log b)^{-2}$, $T_0=\sqrt b$, $p_0=p'_0=m_\ell$ and $t_0=t'_0=b$. For $i\ge1$ define
+\begin{align*}
+ \pi_i&=(32t_{i-1}+1)^{-1}, & \beta_i&=(1-\pi_i)^{2t_{i-1}},\\
+ p_i&=\beta_i p_{i-1}, & p'_i&=(1-\delta/8)^i p_i,\\
+ g_i&=1-(1+\delta)^{i-1}/2, & \alpha_i&=(1-\pi_i)^{g_i p'_i},\\
+ t_i&=\max\{T_0,\alpha_i\beta_i t_{i-1}\}, & t'_i&=(1+\delta)^it_i .
+\end{align*}
+Only blank vertices participate. Independently select each current name with probability $\pi_i$. For a name $c$ whose color-degree (the number of current neighbors holding $c$) is $k_c$, toss a separate keep coin of probability $\beta_i/(1-\pi_i)^{k_c}$, discarding if the ratio exceeds one. Retain $c$ provisionally if this coin succeeds and no neighbor selects $c$. A vertex with selected names in its provisional palette takes one of them using fresh uniform priorities. For each surviving blank vertex, discard any provisional name held provisionally by more than $2t_i$ surviving neighbors. All such tests use the same provisional state. A colored neighbor's chosen name has been removed from the palettes of its neighbors, and concurrent neighbors cannot take a common name. Properness holds for every outcome.
+
+\smallskip\noindent\emph{Length of the prefix.}
+Let $\beta=e^{-1/16}$ and set
+\[
+ s_0=21,\qquad A_i=\exp[-\beta/(64s_{i-1})],\qquad s_i=s_{i-1}A_i.
+\]
+For every fixed $i$, $p_i/m_\ell\to\beta^i$, $t_i/p_i\to s_i>0$ and $\alpha_i\to A_i$. Indeed if $t_{i-1}=\Theta_i(b)$ then $\beta_i\to\beta$, $g_i\to1/2$ and $\pi_i g_i p'_i\to\beta/(64s_{i-1})$. The next untruncated degree is again a positive constant times $b$ in the limit, so the cutoff is inactive. A positive limit for the decreasing sequence $s_i$ would give a limiting multiplier below one. Thus $s_i\to0$. Fix the first $J$ for which $A_J<10^{-5}$. Directed interval arithmetic gives $J=1436$ and $1.9806\cdot10^{-8}<A_J<1.9807\cdot10^{-8}$. Only the existence of a fixed crossing is needed for the theorems. On this prefix, for sufficiently large $b$, $\delta\le2/5$, $(1+\delta)^J<2$, $\beta_i=\Theta(1)$ and $p'_i=\Theta_J(b)$.
+
+\smallskip\noindent\emph{The one-round estimate.}
+At a blank $u$ let $P_i(u)$ be the actual filtered palette, $n_i(u)$ its mean color-degree (zero for the empty palette), and
+\[
+ \lambda_i(u)=\min\{1,|P_i(u)|/p'_i\},\qquad
+ D_i(u)=\lambda_i(u)n_i(u)+(1-\lambda_i(u))2t_i.
+\]
+Our invariant is $D_i(u)\le t'_i$. It holds initially, and the degree filter always bounds individual degrees by $2t_i$. In a good state the palette size is at least $[1-(1+\delta)^i/2]p'_i$, by the dummy term in $D_i$. We prove the transition estimate underlying \cite[Theorem 2]{ps} for the synchronous filter just described.
+
+Fix a good preceding state, abbreviate $t=t_{i-1}$ and let $P=P_{i-1}(u)$ have mean color-degree $n$. Let $\widehat P$ denote the provisional palette of $u$. For $c\in P$, let $A_c$ count the old $c$-neighbors retaining $c$ provisionally and $B_c$ those among them that survive blank. Each old name at a site is retained with probability $\beta_i$, independently across names. Chernoff's inequality gives $|\widehat P|\ge(1-\delta/8)\beta_i|P|$ outside a tail $\exp[-\Omega(\delta^2p'_i)]$. The quantities $\ind_{c\in\widehat P}A_c$ are also independent across names, each in $[0,2t]$. Adjacent sites have disjoint open neighborhoods, and their private keep coins are independent of all selection coins. The expected sum is therefore $\beta_i^2|P|n$. By Hoeffding's inequality,
+\[
+ \sum_{c\in\widehat P} A_c \le \beta_i^2|P|(n+\delta t/4)
+\]
+outside a tail of the same order.
+
+To bound $B_c$, expose the keep coins at the old $c$-neighbors and the selections in the union of \emph{their} open neighborhoods. This determines their provisional palettes. Those neighbors form an independent set, so none of their own selection coins has been exposed. Except for at most $b$ palette-size failure probabilities, each has provisional palette size at least $(1-\delta/8)\beta_i g_i p'_{i-1}=g_i p'_i$. Given this exposure, their survival indicators are independent with means at most $\alpha_i$. A Bernoulli upper-tail bound gives
+\[
+ B_c\le\alpha_i A_c+(\delta/5)\max\{\alpha_i A_c,T_0\}
+\]
+except with conditional probability $\exp[-\Omega(\delta^2T_0)]$ on the good exposure. We take the union over the old names before using this inequality on $\widehat P$. In particular we have never conditioned the survival estimate on retention at $u$.
+
+Let $\widehat n$ be the provisional mean of the survivor degrees $B_c$ over $\widehat P$. Combining the three bounds gives
+\begin{align*}
+ \widehat n
+ &\le \frac{1+\delta/5}{1-\delta/8}\alpha_i\beta_i(n+\delta t/4)
+       +(\delta/5)T_0\\
+ &\le \alpha_i\beta_i n + \delta(1+\delta)^{i-1} t_i\le t'_i .
+\end{align*}
+Indeed the fraction is at most $1+\delta/2$, $n\le D_{i-1}(u)\le t'_{i-1}$, and $1/2+1/4+1/5+\delta/8\le1$. Here $T_0\le t_i=\alpha_i\beta_i t$ on the fixed prefix.
+
+For a palette of size $k$ and degree sum $B$, the adjusted mean is
+\[
+ 2t_i-\frac{2t_i k-B}{\max\{k,p'_i\}}.
+\]
+The provisional numerator is nonnegative since $\widehat n\le t'_i\le2t_i$. Every color discarded at $u$ makes a negative contribution to this numerator. Removing it increases the numerator and may lower the denominator. Filtering at neighbors can only lower the final degrees of retained colors. The adjusted mean after filtering is thus at most the provisional value. The size estimate gives provisional real-color fraction at least $\lambda_{i-1}(u)$. Consequently
+\[
+ D_i(u)\le\alpha_i\beta_iD_{i-1}(u)+\delta(1+\delta)^{i-1}t_i
+ \le t'_i .
+\]
+Combining the exceptional probabilities, the probability of failure at a given site in one step from a good state is at most
+\[
+ b\exp[-\Omega(\delta^2 T_0)]+(b^2+2)\exp[-\Omega(\delta^2 p'_i)] .
+\]
+
+\smallskip\noindent\emph{Locality and the final round.}
+A round reads the preceding palettes for the keep probabilities, the current neighbor selections, and the provisional palettes and survival of neighbors for the filter. Four edges of radius suffice for this information. Couple a run on the induced ball of radius $4J+4$ about a fixed center with the full run, using the same degree cap and the same private random arrays. After each round the region of agreement shrinks by at most four edges. The center outputs agree on every tape. The process always runs the fixed number of rounds.
+
+On that finite ball, bound the probability of the first invariant failure through round $J-1$ by summing the one-step estimate over at most $J(1+b)^{4J+5}$ vertex-times. This tends to zero since $\delta^2T_0=\sqrt b/(\log b)^4$ and $\delta^2p'_i=\Theta_J(b/(\log b)^4)$. A center still blank on a good preceding state has at least $g_Jp'_{J-1}$ names. Independently across those names, selection and provisional retention succeed with probability $\pi_J\beta_J$. Its chance to stay blank is at most
+\[
+ \exp[-\pi_J\beta_J g_Jp'_{J-1}]\longrightarrow A_J .
+\]
+Adding the probability of earlier failure gives unconditional blank probability below $10^{-4}$, uniformly in the original order. Independent priorities indexed by site, round and name implement the tie-breaks equivariantly. The input arrays at different sites and in different bins are independent.
+\end{proof}
+
+\section{Priority erasure and the Poisson bound}\label{sec:erasure}
+
+Take a layout from Lemma~\ref{lem:layout} and a sampler with the properties at the start of Section~\ref{sec:triangle}. Different bins have disjoint palettes. Give every sending vertex an independent continuous priority and let each head accept its first two arrivals, or all if there are fewer. Erase the colors of rejected senders. Let $U$ be the resulting set of unfinished vertices, including the original blanks, and $S$ the set of heads with two accepted arrivals. Every sender has at most one destination, so erasure truncates the raw load at each head to two.
+
+\begin{lemma}\label{lem:counts}
+There is an outcome such that for every $v$ and both $W=N(v),N_R(v)$,
+\begin{equation}\label{eq:counts}
+ |U\cap W|\le .105|W|+q/\log q,\qquad
+ |S\cap W|\le .265|W|+q/\log q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A specified name at a specified vertex in bin $\ell$ has probability at most $1/m_\ell$. For two distinct sites in the same bin, the probability of an ordered pair of specified \emph{distinct} names is at most $1/[m_\ell(m_\ell-1)]$. Simultaneous permutation makes all these ordered-pair probabilities equal, and their sum is at most one.
+
+At a head $w$, an arrival from a multiply aligned bin has probability at most $\sqrt m/m$. Once these incidences are omitted, the incoming indicators are independent Bernoulli variables, at most one per bin. Their individual means $p_j$ satisfy
+\[
+ \max_jp_j\le1/m,\qquad \lambda=\sum_jp_j\le1+m^{-1}+m^{-1/4}.
+\]
+Replacing the sum by $Z_\lambda\sim\Pois(\lambda)$ changes any $[0,1]$-valued expectation by at most $\sum_jp_j^2\le\lambda/m$. Indeed couple a Bernoulli variable first to the event that a Poisson variable of mean $p$ is positive. The mismatch, including the chance of a Poisson value at least two, is bounded by $p-(1-e^{-p})+1-(1+p)e^{-p}=p(1-e^{-p})\le p^2$. Hence $\PP(w\in S)\le1-2/e+o(1)<.265$. Here we used monotonicity of the Poisson tail in its parameter.
+
+For a tail $u$, consider each incident edge whose seed name is in its bin. Write $H$ for the event that $u$ chooses this name, and $w$ for its destination. Omit as competitors all other incidences in its bin at $w$ and all incidences in multiply aligned bins there. Together these account for at most $\sqrt m$ competitors. At a common head the relevant seed names are distinct. The probability of $H$ \emph{and} an omitted hit at any particular competing tail is at most $1/[m(m-1)]$ by the ordered-pair bound or bin independence. Summing over the at most $m+1$ possible destinations costs $O(m^{-1/2})$ in all. This joint estimate also applies when $H$ is rare.
+
+The remaining competitor count is independent of $H$ and has the Bernoulli approximation just proved. Given $j$ competitors, the conditional probability of rejecting the anchor is $g(j)=(j-1)_+/(j+1)$ by uniform priority order. The anchor events for $u$ are disjoint. For $\lambda>0$, Poisson size bias gives
+\begin{equation}\label{eq:poisson}
+ \mathbb{E}[g(Z_\lambda)]
+  =\frac{\EE (Z_\lambda-2)_+}{\lambda}
+  =\frac{\lambda-2+(\lambda+2)e^{-\lambda}}{\lambda}.
+\end{equation}
+The value at zero is zero. To see the numerator, subtract two from the mean and restore the deficits at zero and one. At $\lambda=1$ the expectation is $3/e-1=0.10363832\ldots$. Since $g$ is increasing and bounded by one, the excess over its value at one is at most $(\lambda-1)_+$, by adding an independent Poisson increment. Uniformly in the head and the anchor,
+$(\lambda-1)_+\le m^{-1}+m^{-1/4}$. After adding the sampler blank probability $10^{-4}$ there remains a margin $0.105-10^{-4}-(3/e-1)>0.00126$. The parameter excess, the $O(m^{-1})$ coupling error and the $O(m^{-1/2})$ omitted-hit error vanish uniformly. Thus $\PP(u\in U)<0.105$ for all sufficiently large $q$. Choosing a locally missing name causes no rejection.
+
+For concentration at one center group all random inputs and priorities in a bin as one independent coordinate. Resampling bin $\ell$ affects the head count only at accessible heads in $W$, and the unfinished count only at affected tails in $W$. The oscillations are bounded by $200m^2$ and $22000m^3$, respectively. Since $L\le q/m$, bounded differences at deviation $q/\log q$ gives each count upper tail at most
+\[
+ \exp\!\left[-\frac{2q}{25000^2m^5(\log q)^2}\right].
+\]
+For the dependency calculation use the \emph{individual} private inputs. A center reads a tested vertex at distance one, a possible head at distance two, a competing tail at distance three, and that tail's inputs at most $R_0$ edges farther away. Centers separated by more than $2R_0+6$ therefore have disjoint supports. Grouping the four counts costs a factor four in probability. The dependency degree is at most $q^{2R_0+6}$ and $m^5=\Theta(q^{1/4})$, so the symmetric local lemma gives \eqref{eq:counts}. The deterministic bin assignment contributes no shared randomness.
+\end{proof}
+
+\section{Extending the coloring from the reserve}\label{sec:reserve}
+
+Fix an outcome of Lemma~\ref{lem:counts}. The frozen vertices use only colors of $C$. For $X\subseteq U$ let $Z(X)$ count proper colorings of $X$ from $R$ such that no vertex sends to $S$ and at most one vertex of $X$ sends to any other head. Restrictions of such assignments still satisfy these conditions. Set
+\[
+ a=b_1=.105,\qquad s=.265,\qquad r=.95,\qquad T=4,
+ \qquad \varepsilon=1/\log q.
+\]
+There are at most $(a+\varepsilon)q$ unfinished neighbors of any vertex, and at most $b_1 M+\varepsilon q$ unfinished tails on reserve-colored incidences at any head. At a trial vertex $v$, let $s_v$ be the fraction of reserve names sending to $S$. Since the present reserve names correspond bijectively to $N_R(v)$, we have $s_v\le s+\varepsilon/r$. A missing color has no destination. These estimates follow from \eqref{eq:counts} with its additive error measured in units of $q$.
+
+We claim that for every nonempty $X\subseteq U$ and every $v\in X$,
+\begin{equation}\label{eq:induction}
+ Z(X)\ge(M/T) Z(X\setminus\{v\}).
+\end{equation}
+Start with $Z(\varnothing)=1$ and induct on $|X|$. Put $Y=X\setminus\{v\}$ and take a uniformly random valid assignment on $Y$. Deleting $u\in Y$ injects assignments with any specified value at $u$ into assignments on $Y\setminus\{u\}$. Hence the probability of that value is at most $Z(Y\setminus\{u\})/Z(Y)\le T/M$.
+
+Append an independent uniform reserve name at $v$. Given the old assignment, each assigned neighbor forbids at most one trial name by properness, for a total probability at most $(a+\varepsilon)/r$. For the load test, condition first on the trial name. A fraction $s_v$ fails outright. Each remaining name targeting $w$ can fail only if one of at most $b_1 M+\varepsilon q$ old vertices took its specified edge name to $w$. The assignment on $Y$ still has its uniform law, so a union bound costs at most $T(b_1+\varepsilon/r)$ for \emph{each such name}. The cost for a missing name is zero. Thus the failure probability is at most
+\[
+ (a+\varepsilon)/r+s_v+(1-s_v)T(b_1+\varepsilon/r).
+\]
+For $\varepsilon\le.001$ this increases with $s_v$. At zero error the total cost including the required success probability is
+\[
+ a/r+s+(1-s)Tb_1+1/T=177503/190000=0.9342263\ldots .
+\]
+Even using $r'=.949$ in the denominators, $s'=s+.001/r'$ and $b'=b_1+.001/r'$, the upper bound is
+\[
+ .106/r'+s'+4(1-s')b'+1/4
+   =8457555237/9006010000<.94 .
+\]
+In particular more than $1/T$ of the $MZ(Y)$ equiprobable trials succeed, which proves \eqref{eq:induction}. This is a lower bound on the mean extension count. Taking $X=U$ completes the coloring. Previously unsaturated heads had load at most one and now receive at most one further send. Section~1 gives both clauses of Theorem~\ref{thm:triangle}.
+
+\section{Independent sets from private randomness}\label{sec:independent}
+
+For fixed $h\ge4$, Molloy \cite[Theorem 2]{molloy} gives a list chromatic bound of $200h b\log\log b/\log b$ for $K_h$-free graphs at large degree $b$. Davies, Dhawan, Methuku, Nguyen and Seo \cite{davies} construct distributions on independent sets with vertex inclusion probabilities of order $\log(d(v)+2)/(h(d(v)+1))$. In Section~\ref{sec:erasure} we need a smaller marginal, but the random decision at each vertex must be determined by a bounded neighborhood of independent inputs. We construct this distribution directly.
+
+\begin{lemma}\label{lem:independent}
+For each fixed $h\ge3$ and all sufficiently large supplied degree caps $b$, every $K_h$-free graph of maximum degree at most $b$ admits a random independent set in which each vertex has inclusion probability at least $256/b$. Membership is determined by private randomness in balls of radius depending only on $h$. There is also an absolute $\gamma>0$ for which the assertion holds with absolute radius when every neighborhood spans at most $\gamma b^2$ edges.
+\end{lemma}
+
+The obstruction to a simple weight update comes from triangles. Suppose a marked vertex sends zero to all neighbors on heads and doubles their weights on tails. An individual weight is preserved in expectation, but the product at two adjacent neighbors has expected multiplier two. To control the energy on such edges we use the neighborhood modification of Johansson, as developed by Bansal, Gupta and Guruganesh \cite[full version, Section 9.4]{bgg}. We give the bounded-mass form used here.
+
+\begin{lemma}\label{lem:modifier}
+Given $H,c>0$ and $t\ge2$, there is a constant $K_t(H,c)$ with the following property. In a $K_t$-free graph with nonnegative vertex weights $p_u$ of total at most $H$, there is a joint random vector $D$ such that
+\begin{equation}\label{eq:modifier}
+ 0\le D_u\le K_t(H,c),\qquad \EE D_u=1,\qquad
+ \sum_{u\sim v}p_u\EE[D_uD_v]\le c\quad\text{for every }v .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $t=2$ take $D_u=1$. Otherwise put $k=\max\{1,\lceil4H/c\rceil\}$. Draw $k$ independent samples with mass $p_u/H$ on vertex $u$ and the remaining mass on a dummy. Assign vertices to the first sampled neighbor that covers them, putting uncovered vertices in group zero. The samples may be ordered by a fixed vertex order before the partition is formed. Each of the $k$ indexed groups induces a $K_{t-1}$-free graph since it lies in one open neighborhood. Choose group zero with probability $1/2$ and each indexed group with probability $1/(2k)$, including empty groups. Off the selected group set $D=0$. On group zero set $D=2$ if selected. On any other selected group take $2k$ times a recursive vector with parameters $H,c/(4k)$ and the original weights. Every coordinate, including one of zero weight, has conditional mean one. We may take $K_2=1$ and
+\[
+ K_t(H,c)=\max\{2,2k K_{t-1}(H,c/(4k))\}.
+\]
+
+For a covered $v$, averaging over the selected group and recursive vector bounds its sum in \eqref{eq:modifier} by $2k\cdot c/(4k)=c/2$, conditional on the partition. If $x=\sum_{u\sim v}p_u$, the sum at an uncovered $v$ is at most $2x$ after averaging over the group choice. Its unconditional contribution is at most $2x(1-x/H)^k\le2H/(ek)\le c/2$. This proves the lemma. When it is applied inside a site's open neighborhood, the whole recursion uses that site's private randomness and the weights and graph in that neighborhood.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:independent}]
+First take the clique-free hypothesis. Fix
+\[
+ \tau=2048,\qquad H=32,\qquad c=1/(16\tau),\qquad K=K_{h-1}(H,c).
+\]
+Put $L_*=(2K)^{32\tau+4}$, so $\log L_*-1\ge16\tau\log(2K)$. Choose an integer $n_0\ge\max\{4H,2K^2L_*,1\}$, set $\theta=1/n_0$ and run $j_*=\tau n_0$ rounds. It suffices that $b\ge8\tau L_*$.
+
+\smallskip\noindent\emph{One round.}
+Start with $p_v=1/b$ at every vertex. Given the current weights set
+\[
+ d_p(v)=\sum_{u\sim v}p_u,\qquad P_v=p_v\ind_{d_p(v)\le H}.
+\]
+At each site $w$ independently mark with probability $\theta P_w$. An unmarked site sends multiplier one to each neighbor. A marked site flips a fair coin. On heads send zero to all neighbors. On tails send $2D^w$ from Lemma~\ref{lem:modifier} on the induced graph on $N(w)$, with its current weights. A marked site has $P_w>0$, so that graph has total weight at most $H$ and excludes $K_{h-1}$. Conditional on the old weights, different senders use independent randomness. Qualify $v$ for the independent set when it is marked, its coin shows heads, and it has no marked neighbor.
+
+Writing $Y^w_v$ for the multiplier from $w$ to $v$, update to
+\[
+ \widehat p_v=p_v\prod_{w\sim v}Y^w_v,\qquad
+ p'_v=\widehat p_v\ind_{b\widehat p_v\le L_*}.
+\]
+Thus the activation probabilities are valid at all times. Adjacent vertices cannot qualify together. A qualifying site sets all neighbor weights permanently to zero, so the set of sites ever qualifying is independent.
+
+\smallskip\noindent\emph{Energy.}
+Each individual multiplier has conditional mean one. Independence across senders gives $\EE[\widehat p_v\mid p]=p_v$ and $\EE p_v\le1/b$ at every time. Put $E_v=p_vd_p(v)$. For adjacent $u,v$ a common sender $w$ with $P_w>0$ contributes the pair factor
+\[
+ 1+\theta P_w(2\EE[D^w_uD^w_v]-1)
+\]
+conditional on $p$, with the expectation taken in the modifier law. All other factors have mean one. The product of the pair factors is at most $e^x$ where
+\[
+ x=2\theta\sum_{w\sim u,\,w\sim v}P_w\EE[D^w_uD^w_v]
+ \le2\theta K^2L_*\le1.
+\]
+Here and in the sum below terms with $P_w=0$ are zero, and $d_p(v)\le L_*$ by the weight cap. Using $e^x\le1+2x$ and the fact that deletion decreases products gives
+\begin{align}
+ \EE[E'_v\mid p]
+ &\le E_v+4\theta p_v\sum_{w\sim v}P_w
+      \sum_{u\sim v,\,u\sim w}p_u\EE[D^w_uD^w_v] \notag\\
+ &\le (1+4c\theta) E_v.\label{eq:energy}
+\end{align}
+The inner sum is exactly the test at $v$ in $G[N(w)]$ in \eqref{eq:modifier}. Initially $E_v\le1/b$, so $\EE E_v\le e^{4c\tau}/b<2/b$ throughout the run.
+
+\smallskip\noindent\emph{Mass lost at the threshold.}
+Let $z=bp_v$ and $\Phi(z)=z\log z-z+1$, taking $0\log0=0$. For independent nonnegative mean-one variables $A,B$, expansion gives
+\[
+ \EE[AB\log(AB)]=\EE[A\log A]+\EE[B\log B] .
+\]
+Apply the identity conditional on the old weights to the product of the multipliers. Given activation, a multiplier has mean one and is bounded by $2K$, so its conditional entropy $\EE[Y^w_v\log Y^w_v\mid p,w\text{ marked}]$ is at most $\log(2K)$. Thus the expected increase of $\Phi(bp_v)$ before deletion is at most $\theta\log(2K)b\EE E_v$ in one round. Deleting a raw normalized weight $y>L_*$ releases $\Phi(y)-\Phi(0)=y(\log y-1)$. Summing up to any round, starting at $\Phi(1)=0$ and using $\Phi\ge0$, bounds the expected cumulative deleted normalized mass by
+\[
+ \frac{2\tau\log(2K)}{\log L_*-1}\le\frac18 .
+\]
+The raw update preserves expected mass, so $\EE p_v\ge7/(8b)$. Since $p_v\ind_{d_p(v)>H}\le E_v/H$, we get $\EE P_v\ge(7/8-2/H)/b=13/(16b)$.
+
+\smallskip\noindent\emph{Inclusion and radius.}
+For $P_v>0$ the conditional chance of no marked neighbor is at least $1-\theta H\ge3/4$. Each round thus gives qualification probability at least $(\theta/2)(3/4)13/(16b)>\theta/(4b)$. At any round the probability of having qualified previously is at most $\sum_i\theta\EE p_v^{(i)}\le\tau/b$, while the next qualification probability conditioned on any previous history is at most $\theta L_*/b$. Subtracting the charge for repetitions gives
+\[
+ \PP(v\text{ ever qualifies})\ge\frac{\tau}{4b}-\frac{\tau^2L_*}{b^2}
+ \ge\frac{\tau}{8b}=\frac{256}{b}.
+\]
+One round at $v$ reads previous weights within distance two, including the input to any sending neighbor's recursion. The local graphs are fixed data. Radius $2j_*+2$ suffices independently of $b$ and the order.
+
+\smallskip\noindent\emph{Sparse neighborhoods.}
+Take $K=1$, all modifiers equal to one and $\gamma=1/(8\tau L_*^2)$ with the corresponding $L_*$. The double sum in \eqref{eq:energy} before application of the modifier bound has $2e(G[N(v)])$ ordered terms. Each $P_wp_u\le(L_*/b)^2$. Under the local edge bound the additive error conditional on $p$ is at most $8\theta\gamma L_*^2p_v$. Its expectation is at most $8\theta\gamma L_*^2/b$. Summation through $j_*$ rounds again gives $\EE E_v\le2/b$. The entropy, inclusion and locality estimates now apply with absolute constants.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:sparse}.}
+A bin of size $m_\ell$ has degree cap $b=21m_\ell$. On a $K_h$-free input, apply Lemma~\ref{lem:independent} independently once per name in the bin. A vertex chooses uniformly among the names whose sets contain it, using private priorities, and stays blank if none exists. Each name is used on an independent set, and name permutations preserve the law. Independence across names gives blank probability at most $e^{-256/21}$, since $(1-256/b)^{m_\ell}\le e^{-256/21}<10^{-4}$. The sampler has fixed radius, so Sections~\ref{sec:erasure} and~\ref{sec:reserve} and the edge repair give both conclusions.
+
+For sparse neighborhoods, set $\eta_*=\gamma/100$. We add one test per bin and center before fixing the layout. Conditional on $|N(v)\cap V_\ell|=k\le b$, this is a uniform $k$-subset of the $d$ neighbors and its induced edge count has mean at most $\eta_*d^2 k(k-1)/[d(d-1)]\le2\eta_*b^2$. Expose the draws without replacement. Two continuations with different current draws can be coupled by transposing those vertices. Their final subsets differ by at most one replacement and their edge counts by at most $k$. The conditional range of each Doob increment has length at most $k$. For $1\le k\le b$, Hoeffding's martingale bound gives upper tail at threshold $\gamma b^2$ at most
+\[
+ \exp[-2(\gamma-2\eta_*)^2 b^4/k^3]\le\exp[-2(\gamma-2\eta_*)^2 b].
+\]
+The test is automatic at $k=0$, and $k>b$ is already a failure of property~1. These extra events read radius one, so the local lemma in Section~\ref{sec:layout} still applies. In every resulting bin graph the neighborhood bound of Lemma~\ref{lem:independent} holds. Use its absolute-radius distribution for the name trials and complete the coloring as above.\hfill$\square$
+
+\section{Two fresh colors and the Class 2 case}\label{sec:class}
+
+After conflict erasure, two fresh edge colors suffice precisely when every blank component is a path, an even cycle or an isolated vertex. With incoming cap two the possible obstructions are a vertex of blank degree three and an odd cycle. A globally missing edge name resolves both in Class~1. We examine what can happen in the absence of that name.
+
+\subsection{Old colors and local changes}
+
+At $v$ let $A_v$ be the set of old names absent from its retained incident edges, with $f(v)$ excluded. Immediately after erasure,
+\[
+ |A_v|=d-d_G(v)+I_f(v)+o(v),
+\]
+where $o(v)$ is its outdegree. Indeed the retained degree is $d_G(v)-I_f(v)-o(v)$ and all its colors differ from $f(v)$. A matching of blank edges that covers all degree-three vertices and contains an edge of each odd cycle suffices if $A_u\cap A_v\ne\varnothing$ on every matching edge $uv$. Fill the matching from those intersections and alternate two fresh colors in the remainder. Another possibility is to change vertex colors. If a set of owners can take locally seed-missing names while preserving properness, its outgoing conflicts disappear. This suffices when the erased outgoing edges cover the degree-three vertices and break the odd cycles. For instance, an independent set of owners can be changed simultaneously if each has a missing name absent from its neighbors. Directly aiming for incoming cap one has little room in the preceding estimates: at Poisson mean one the rejected and saturated fractions are $1/e$ and $1-1/e$, already summing to one.
+
+\begin{example}[A tree requiring unboundedly many fixed-label moves]\label{ex:tree}
+For every $d\ge5$ and move budget $k\ge1$ there is a tree with a prescribed seed and a proper vertex coloring of incoming cap two for which $k$ elementary edge transfers and absorptions cannot reduce every blank degree to two.
+\end{example}
+
+Here an elementary move takes a blank from a pivot $u$ to a head $v$ and tries a name in $A_v\setminus\{f(u)\}$. If the name is missing at $u$ this fills the blank. Otherwise it fills $uv$ and transfers the blank to the unique edge of that name at $u$. Vertex colors are fixed in these moves.
+
+Take a ball of depth $2k+3$ in the $d$-regular tree. Partition $Q$ into two sets of size at least three, one for each bipartition side. At each internal $v$ choose a missing name $\mu_v$ on its own side and a vertex color $f(v)$ on the opposite side. Designate one outgoing edge at each internal vertex, one incoming edge at each internal nonroot and two incoming edges at the root. To realize these prescriptions, put the names except $\mu_v$ on the root edges, declaring its $f(v)$-edge outgoing and two own-side names incoming. At a child, keep the name and status of its parent edge. Choose $\mu_v$ different from that name. If the parent edge is outgoing at the child, its name is forced as $f(v)$, on the opposite side. Otherwise choose an opposite-side $f(v)$ different from the parent-edge name. Assign all remaining names except $\mu_v$ bijectively to child edges and declare the $f(v)$-edge outgoing. Unless the parent edge is incoming, designate one child edge of an own-side name as incoming. The exclusion of $\mu_v$ and the parent-edge name leaves at least one. Leave all remaining child edges neutral. At a leaf use its forced outgoing name, or an opposite-side name other than its edge name. Adjacent vertex colors belong to disjoint sides, and the conflict arcs are exactly the prescribed ones.
+
+Initially every interior hole lies on its vertex's own side. The two ends of an interior blank consequently have disjoint hole sets. A transfer preserves this property: the pivot keeps its incident color set, and the old and new heads, which lose and gain the same hole, are on the same side. Consider the connected component containing the root in the union of the overlapping vertex supports of the moves. If the root is untouched its degree remains three. Otherwise the component lies within distance $2k$ of the root, since each support has diameter at most two. Throughout those moves absorption is impossible there. The sum of blank degrees on that component, computed in the full tree, is preserved by every transfer. Initially it is twice the component order plus one, since the root has blank degree three and every other vertex there has blank degree two. Some vertex therefore retains blank degree at least three.
+
+The distinction between changing edges and changing vertices can be seen on the same seed. In the degree-five tree with $k=2$ the construction has $27\,306$ vertices. The verifier supplies a child of the root that changes from 1 to 0, transferring its blank to its own child. This second child can now take the seed-missing name 1 in place of 3. Its outgoing conflict disappears and the residual paths admit two fresh colors. The general fixed-label obstruction also occurs in triangle-free Class~2 graphs of every even degree $d\ge6$: take the disjoint union with the zero-load example below at that degree.
+
+A second small example distinguishes transfers from maximal two-name switches in the retained graph. Give a directed five-cycle vertices $i\in\mathbb Z_5$, vertex labels $i$ and seed name $i$ on $i(i+1)$. Use $Q=\{0,\ldots,11\}$ and set $A_i=\{i-1\pmod5,5+i\}$. For every $b\in Q\setminus(A_i\cup\{i\})$, attach a neighbor to $i$ with edge name $b$, giving it label 10 (11 if $b=10$). Attach two leaves there with vertex label $b$ and incident edge names the two elements of $A_i$. The cycle now has exactly the stated hole sets after erasure. On this finite instance the verifier enumerates all 905 legal switches on maximal two-name components of retained edges with frozen labels. Each leaves the cycle hole sets unchanged. By contrast, move name 6 at vertex 0 to the blank edge $01$. The remaining blanks form a path, completed by alternating fresh colors.
+
+\subsection{Releasing edge-color classes}
+
+Basavaraju, Chandran, Francis and Naskar \cite{bcfn} give the following two-matching argument for four-colorable graphs. From a proper $(d+1)$-edge coloring release two color classes. Color the vertices in four names disjoint from the $d-1$ retained names. Each released edge has at least two of these four names after its endpoint colors are excluded. The released graph consists of paths and even cycles. Reduce the edge lists to size two and color paths successively. An even cycle with equal lists alternates. Otherwise start immediately after a change of lists, choosing a first name absent from the list of the last edge, and proceed successively around the cycle. The last edge then has an available name. This gives $d+3$ colors with both released matchings available for reassignment. The same authors prove the ordinary $d+3$ bound also for five-colorable graphs \cite{bcfn}.
+
+More generally, in a $d$-regular graph with a proper $k$-vertex coloring, suppose there is a spanning bipartite $(k-2)$-factor, $k\ge3$. Each edge of the factor has a list of $k-2$ vertex names after excluding its endpoints. Galvin's theorem \cite{galvin} colors the factor from these lists. The remaining graph has maximum degree $d-k+2$ and takes at most $d-k+3$ disjoint colors by Vizing's theorem. The same budget holds for a bipartite spanning subgraph of degrees $k-3,k-2$ if the remainder admits $d-k+3$ edge colors. The next example exhibits a limit to repairing a particular shortfall by releasing a single retained class.
+
+\begin{example}[One released class with fixed labels]\label{ex:release}
+For every $d\ge8$ there is a connected $d$-regular bipartite graph with a specified total coloring in $d+4$ names, one name used on an excess matching. Even after releasing any one retained edge-color class, the freed edges and the excess matching cannot all be recolored from the remaining $d+3$ names while the other assignments are fixed.
+\end{example}
+
+Write $P=\{0,1,2,3,4\}$, take a disjoint set $F$ of $d-2$ names and fix $\gamma_*\in F$. Label left vertices 0 and right vertices 1. Build one module for each $c\in P\cup F$. In each module start with two copies $i=A,B$ of $K_{d,d}$, indexed cyclically in each shore. Rank $j$ joins $x$ on the left to $x+j$ on the right, indices taken modulo $d$. Choose distinct $\alpha_A,\alpha_B\in\{2,3,4\}$ and distinct $\delta_A,\delta_B\in F\setminus\{\gamma_*\}$, all avoiding $c$. In copy $i$ put the $d-1$ names of
+\[
+ (P\cup F)\setminus\{0,1,\alpha_i,\delta_i\}
+\]
+on the retained ranks, using identical ranks for common names and pairing the two exceptional old names and the two exceptional fresh names on corresponding ranks. Put the excess name on rank $d-1$. If $c\notin\{0,1\}$ place $c$ on rank $d-2$. On the excess rank and this $c$-rank, if present, cross to the other copy's right shore while keeping the same index shift. These crossed ranks have common names, so properness is preserved. Ranks 0 and 1 connect each copy internally, and a crossed rank connects them. Each vertex has two retained incident edges from the five-name palette $P$, one below the rank-three budget.
+
+After erasing the excess matching, the permitted holes in $P\cup F$ on the left and right of copy $i$ are $\{1,\alpha_i,\delta_i\}$ and $\{0,\alpha_i,\delta_i\}$, respectively. The lists are disjoint for opposite-copy endpoints. Releasing $c\notin\{0,1\}$ adds only $c$ to both ends of each crossed edge. At a fixed left vertex the excess edge and the $c$-edge now both demand $c$. For $c=0,1$ neither name occurs on an edge and the excess edge has empty list.
+
+To join the modules, choose in each a $\gamma_*$-edge away from its witness edges, delete it and connect its left endpoint to the removed right endpoint in the next module cyclically, in color $\gamma_*$. Each $\gamma_*$-edge belongs to a perfect matching and lies on an even cycle with another common perfect matching, so its removal leaves the module connected. The splice preserves all incident color sets and all protected witness edges and introduces no parallel edges. The graph has $4d(d+3)$ vertices. Its bipartiteness emphasizes the role of the prescribed decomposition and vertex labels in the obstruction.
+
+\subsection{Matching covers and a zero-load Class 2 family}
+
+In Class~2 a globally omitted \emph{edge} name is impossible. An independent set meeting every edge of one designated matching can also fail to exist. For odd $t\ge3$, replace each vertex of $C_5$ by an independent bag of size $t$ and join consecutive bags completely. The resulting triangle-free graph has order $5t$, degree $2t$ and independence number $2t$: an independent set meets at most two bags. Odd order and regularity force Class~2 by counting edges in matchings. Take a distinguished vertex in each bag and match four of them along two disjoint cycle edges. Split the remaining $t-1$ vertices per bag equally between its two adjacent interfaces and match them across each interface. The resulting $(5t-1)/2$ disjoint edges exceed the independence number. Their removal leaves a unique vertex of maximum degree $2t$, so Fournier's forest-core criterion \cite{fournier} gives a $2t$-edge coloring of the remainder. The matching is therefore a possible seed class. The odd order also rules out a positive regular spanning bipartite subgraph, since its shores would have equal size. The graph itself is three-colorable, so the ordinary $d+3$ bound applies.
+
+At the other extreme there are triangle-free Class~2 graphs of arbitrarily large degree with a seed admitting zero load. For odd $q\ge5$, use vertices $(i,a)$ with $0\le i<q$ and $a\in\mathbb Z_3$. For $i<j$ join $(i,a)$ to $(j,a+1)$, and assign the name $(i+j)/2\pmod q$. Division by two is valid since $q$ is odd. At a vertex over $i$, these names run exactly over $Q\setminus\{i\}$, for $Q=\mathbb Z_q$. In any putative triangle the three base indices are distinct and traversing them in increasing order before closing gives net second-coordinate increment $1+1-1\ne0\pmod3$. The graph has odd order $3q$ and positive regular degree $q-1$, hence is Class~2. Yet $f(i,a)=i$ is proper and creates no conflict at all.
+
+The question left by Theorem~\ref{thm:triangle} is whether $d+3$ colors suffice throughout the triangle-free Class~2 family at large degree. The fixed-label examples locate failures of particular repairs. A choice of seed and vertex coloring made together could still avoid them.
+
+\section{Verification scope}\label{sec:verification}
+
+The proof of the two incoming-load bounds is analytic. The accompanying standard-library Python program checks the reserve constants with rational arithmetic, the stopping indices with outward-rounded decimal intervals, and both local-lemma margins at a sample scale. The finite run at $\log b=600$ first crosses at round 1440, whose final update reaches the cutoff. The limit calculation fixes the prefix before taking $b$ large. Neither calculation gives a practical degree threshold for the theorems.
+
+The program checks all $1\,225$ pairs of bin configurations in a small erasure example and all 16 induced counting problems of a four-vertex reserve instance. It enumerates neighborhood-modifier moments, checks a dyadic entropy identity, and verifies the listed graph constructions and recolorings. The assertion for every move budget in Example~\ref{ex:tree} follows from the support argument. The numerical trials do not establish the asymptotic probability estimates.
+
+The following is the complete standard output of a single run with CPython 3.8.10 on arm64 macOS, using one thread. The final line reports elapsed time in the verifier and peak resident set size. From the repository root run
+\begin{center}
+\small\ttfamily OMP\_NUM\_THREADS=1 python3 -B verification/verify\_sparse\_total\_coloring.py
+\end{center}
+\begingroup\small
+\begin{verbatim}
+Reserve slack 12497/190000 | adjusted cost 8457555237/9006010000
+Local lemma margins at q = 2^20000
+Sampler crossings: 1436 (limit), 1440 (log b = 600)
+Final limiting survival in (1.9806e-8, 1.9807e-8)
+Regularization: 258 colorings, 86 restricted zero sends
+Total colorings: 3 Class 2 lifts, 3 K4-free tripartite covers
+Local trials: 6 balls, 24 color permutations
+Erasure: 1225 bin pairs, maximum raw load 4
+Reserve: 16 subsets and all marginals, minimum ratio 6806/379
+Modifiers: 2 recursion depths, 6 vertex energy bounds on K_{2,2,2}
+Independent sets: 12 trials, threshold deletion, entropy identity
+Odd cycle: 905 legal maximal switches, 1 transfer to a path
+Fixed-label tree: 27306 vertices, 4 root transfers
+Tree completion: 2 vertex changes and 2 fresh colors
+One-class release: 352 vertices, degree 8, 11 candidates
+One-class release: 616 vertices, degree 11, 14 candidates
+Matching cover: 12 disjoint edges, independence number 10
+PASS | 0.84 s | 78.7 MiB peak RSS | OMP_NUM_THREADS=1
+\end{verbatim}
+\endgroup
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper.
+AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{bgg} N. Bansal, A. Gupta, and G. Guruganesh, On the Lovász Theta Function for Independent Sets in Sparse Graphs, \emph{SIAM J. Comput.} \textbf{47} (2018), no.~3, 1039--1055. \doi{10.1137/15M1051002}. Full version, \href{https://arxiv.org/abs/1504.04767}{arXiv:1504.04767}.
+\bibitem{bcfn} M. Basavaraju, L. S. Chandran, M. C. Francis, and A. Naskar, Weak Total Coloring Conjecture and Hadwiger's Conjecture on Total Graphs, \emph{Electron. J. Combin.} \textbf{31} (2024), no.~1, P1.4. \doi{10.37236/11032}.
+\bibitem{behzad} M. Behzad, \emph{Graphs and their chromatic numbers}, Ph.D. thesis, Michigan State University, 1965.
+\bibitem{davies} E. Davies, A. Dhawan, A. Methuku, H. Nguyen, and J. Seo, Fractional colorings of $K_r$-free graphs with local demands, \href{https://arxiv.org/abs/2611.04297}{arXiv:2611.04297}, 2026.
+\bibitem{fournier} J.-C. Fournier, Coloration des arêtes d'un graphe, \emph{Cahiers Centre Études Rech. Opér.} \textbf{15} (1973), 311--314.
+\bibitem{galvin} F. Galvin, The list chromatic index of a bipartite multigraph, \emph{J. Combin. Theory Ser. B} \textbf{63} (1995), no.~1, 153--158. \doi{10.1006/jctb.1995.1011}.
+\bibitem{hhj} M. Henderson, A. J. W. Hilton, and R. M. J. Jothi, Bounds Related to The Edge-List Chromatic and Total Chromatic Numbers of a Simple Graph, \href{https://arxiv.org/abs/2004.01848v5}{arXiv:2004.01848v5}, 2022.
+\bibitem{hmr} H. Hind, M. Molloy, and B. Reed, Total coloring with $\Delta+\operatorname{poly}(\log\Delta)$ colors, \emph{SIAM J. Comput.} \textbf{28} (1998), no.~3, 816--821. \doi{10.1137/S0097539795294578}.
+\bibitem{molloy} M. Molloy, The list chromatic number of graphs with small clique number, \emph{J. Combin. Theory Ser. B} \textbf{134} (2019), 264--284. \doi{10.1016/j.jctb.2018.06.007}.
+\bibitem{mr} M. Molloy and B. Reed, A bound on the total chromatic number, \emph{Combinatorica} \textbf{18} (1998), no.~2, 241--280. \doi{10.1007/PL00009820}.
+\bibitem{eight} Q. Peng and P. Wu, \emph{Total colouring of graphs of large maximum degree with eight extra colours}, Zenodo, 2026. \doi{10.5281/zenodo.24979181}.
+\bibitem{transport} Q. Peng and P. Wu, \emph{One-color transport for edge and total coloring of multigraphs}, Zenodo, 2026. \doi{10.5281/zenodo.24981298}.
+\bibitem{linear} Q. Peng and P. Wu, \emph{Total coloring $K_r$-free graphs of linear maximum degree}, Zenodo, 2026. \doi{10.5281/zenodo.24987795}.
+\bibitem{ps} S. Pettie and H.-H. Su, Distributed coloring algorithms for triangle-free graphs, \emph{Inform. and Comput.} \textbf{243} (2015), 263--280. \doi{10.1016/j.ic.2014.12.018}.
+\bibitem{vizing64} V. G. Vizing, On an estimate of the chromatic class of a $p$-graph, \emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+\bibitem{vizing68} V. G. Vizing, Some unsolved problems in graph theory, \emph{Russian Math. Surveys} \textbf{23} (1968), no.~6, 125--141. \doi{10.1070/RM1968v023n06ABEH001252}.
+\end{thebibliography}
+\end{document}

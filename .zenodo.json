@@ -1,0 +1,39 @@
+{
+  "title": "Total coloring with prescribed edge colors on sparse graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-09",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "For each fixed h ≥ 3 and sufficiently large maximum degree d, every prescribed proper edge coloring of a finite simple K_h-free graph from d + 1 colors admits a proper vertex coloring from the same palette such that at most two neighbors of each vertex take the color of their incident edge to it. The same conclusion holds if each neighborhood spans at most ηd² edges for an absolute η > 0. Recoloring only the conflicting edges gives a total coloring with at most d + 4 colors, or d + 3 when the prescribed edge coloring omits a color globally. The bounds allow arbitrary order, minimum degree and four-cycle density. A constant-radius independent-set construction gives per-vertex inclusion probabilities in sparse graphs. Conditioning on unsaturated destinations permits the remaining vertices to be colored from a common reserve.",
+  "keywords": [
+    "total coloring",
+    "prescribed edge coloring",
+    "bounded clique number",
+    "sparse neighborhoods",
+    "Lovász local lemma"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au)."
+}
